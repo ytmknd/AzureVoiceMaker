@@ -20,6 +20,21 @@ def get_available_voices(subscription_key: str, region: str) -> list[dict]:
     ]
 
 
+DEFAULT_LOCALE = "ja-JP"
+
+
+def _locale_from_voice_name(voice_name: str) -> str:
+    """音声名からロケールを取り出す。
+
+    ja-JP-NanamiNeural               -> ja-JP
+    ja-JP-Sakura:MAI-Voice-2-Flash   -> ja-JP  (":" 以降のモデル名にもハイフンが含まれる)
+    """
+    parts = voice_name.split(":", 1)[0].split("-")
+    if len(parts) < 3:
+        return DEFAULT_LOCALE
+    return "-".join(parts[:2])
+
+
 def synthesize_speech(
     text: str,
     subscription_key: str,
@@ -36,7 +51,7 @@ def synthesize_speech(
         speech_config=speech_config, audio_config=audio_config
     )
 
-    locale = voice_name.rsplit("-", 1)[0] if voice_name.count("-") >= 2 else "ja-JP"
+    locale = _locale_from_voice_name(voice_name)
     escaped = (
         text.replace("&", "&amp;")
         .replace("<", "&lt;")
