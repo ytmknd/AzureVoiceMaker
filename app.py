@@ -99,7 +99,7 @@ class AzureVoiceMakerApp(ctk.CTk):
         self.key_entry.pack(fill="x", padx=10, pady=(0, 8))
 
         ctk.CTkLabel(parent, text="リージョン").pack(anchor="w", padx=10, pady=(0, 2))
-        self.region_entry = ctk.CTkEntry(parent, placeholder_text="例: japaneast")
+        self.region_entry = ctk.CTkEntry(parent, placeholder_text="Azure リージョン")
         self.region_entry.pack(fill="x", padx=10, pady=(0, 8))
 
         self.load_voices_btn = ctk.CTkButton(

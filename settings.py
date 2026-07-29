@@ -5,7 +5,7 @@ CONFIG_PATH = Path.home() / ".azure_voice_maker" / "config.json"
 
 DEFAULTS = {
     "subscription_key": "",
-    "region": "japaneast",
+    "region": "",
     "voice_name": "ja-JP-NanamiNeural",
     "language": "ja-JP",
     "speed": "+0%",
